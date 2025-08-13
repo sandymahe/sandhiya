@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Parking Slot Booking</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>Parking Slot Booking System</h1>
+    <div class="slots">
+        {% for slot, available in slots.items() %}
+            <div class="slot {{ 'available' if available else 'booked' }}">
+                <p>{{ slot }}</p>
+                {% if available %}
+                    <a href="/book/{{ slot }}">Book Now</a>
+                {% else %}
+                    <p>Booked</p>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+</body>
+</html>
